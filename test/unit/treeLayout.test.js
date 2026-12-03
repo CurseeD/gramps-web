@@ -59,11 +59,11 @@ describe('layoutAncestors', () => {
   it('places generations in columns to the right of the root person', () => {
     expect(positions(layout)).toEqual([
       {key: 'p', handle: 'R', generation: 0, x: 0, y: 0},
-      {key: 'pf', handle: 'F', generation: 1, x: 220, y: -71.25},
-      {key: 'pm', handle: 'M', generation: 1, x: 220, y: 71.25},
-      {key: 'pff', handle: 'FF', generation: 2, x: 440, y: -118.75},
-      {key: 'pfm', handle: 'FM', generation: 2, x: 440, y: -23.75},
-      {key: 'pmm', handle: 'MM', generation: 2, x: 440, y: 71.25},
+      {key: 'pf', handle: 'F', generation: 1, x: 220, y: -84.75},
+      {key: 'pm', handle: 'M', generation: 1, x: 220, y: 84.75},
+      {key: 'pff', handle: 'FF', generation: 2, x: 440, y: -141.25},
+      {key: 'pfm', handle: 'FM', generation: 2, x: 440, y: -28.25},
+      {key: 'pmm', handle: 'MM', generation: 2, x: 440, y: 84.75},
     ])
   })
 
@@ -81,8 +81,8 @@ describe('layoutAncestors', () => {
     expect(layout.bounds).toEqual({
       xMin: -115,
       xMax: 555,
-      yMin: -163.75,
-      yMax: 116.25,
+      yMin: -195.25,
+      yMax: 138.75,
     })
   })
 
@@ -103,9 +103,9 @@ describe('layoutDescendants', () => {
   it('places generations in columns to the left of the root person', () => {
     expect(positions(layout)).toEqual([
       {key: 'p', handle: 'R', generation: 0, x: 0, y: 0},
-      {key: 'pc0', handle: 'K1', generation: -1, x: -250, y: -47.5},
-      {key: 'pc1', handle: 'K2', generation: -1, x: -250, y: 47.5},
-      {key: 'pc0c0', handle: undefined, generation: -2, x: -500, y: -47.5},
+      {key: 'pc0', handle: 'K1', generation: -1, x: -250, y: -56.5},
+      {key: 'pc1', handle: 'K2', generation: -1, x: -250, y: 56.5},
+      {key: 'pc0c0', handle: undefined, generation: -2, x: -500, y: -56.5},
     ])
   })
 
@@ -122,8 +122,8 @@ describe('layoutDescendants', () => {
     expect(layout.bounds).toEqual({
       xMin: -615,
       xMax: 115,
-      yMin: -92.5,
-      yMax: 92.5,
+      yMin: -110.5,
+      yMax: 110.5,
     })
   })
 })
@@ -138,10 +138,10 @@ describe('layoutHourglass', () => {
   it('places ancestors to the right and descendants to the left', () => {
     expect(positions(layout)).toEqual([
       {key: 'p', handle: 'R', generation: 0, x: 0, y: 0},
-      {key: 'pf', handle: 'F', generation: 1, x: 250, y: -47.5},
-      {key: 'pm', handle: 'M', generation: 1, x: 250, y: 47.5},
-      {key: 'pc0', handle: 'K1', generation: -1, x: -250, y: -47.5},
-      {key: 'pc1', handle: 'K2', generation: -1, x: -250, y: 47.5},
+      {key: 'pf', handle: 'F', generation: 1, x: 250, y: -56.5},
+      {key: 'pm', handle: 'M', generation: 1, x: 250, y: 56.5},
+      {key: 'pc0', handle: 'K1', generation: -1, x: -250, y: -56.5},
+      {key: 'pc1', handle: 'K2', generation: -1, x: -250, y: 56.5},
     ])
   })
 
@@ -159,8 +159,8 @@ describe('layoutHourglass', () => {
     expect(layout.bounds).toEqual({
       xMin: -365,
       xMax: 365,
-      yMin: -92.5,
-      yMax: 92.5,
+      yMin: -110.5,
+      yMax: 110.5,
     })
   })
 
@@ -171,8 +171,8 @@ describe('layoutHourglass', () => {
     })
     expect(positions(shallow)).toEqual([
       {key: 'p', handle: 'R', generation: 0, x: 0, y: 0},
-      {key: 'pc0', handle: 'K1', generation: -1, x: -220, y: -47.5},
-      {key: 'pc1', handle: 'K2', generation: -1, x: -220, y: 47.5},
+      {key: 'pc0', handle: 'K1', generation: -1, x: -220, y: -56.5},
+      {key: 'pc1', handle: 'K2', generation: -1, x: -220, y: 56.5},
     ])
     expect(shallow.links.every(l => l.source === shallow.nodes[0])).toBe(true)
   })
@@ -188,10 +188,10 @@ describe('vertical layouts', () => {
   it('places ancestors in rows above and descendants in rows below', () => {
     expect(positions(layout)).toEqual([
       {key: 'p', handle: 'R', generation: 0, x: 0, y: 0},
-      {key: 'pf', handle: 'F', generation: 1, x: -105, y: -130},
-      {key: 'pm', handle: 'M', generation: 1, x: 105, y: -130},
-      {key: 'pc0', handle: 'K1', generation: -1, x: -105, y: 130},
-      {key: 'pc1', handle: 'K2', generation: -1, x: 105, y: 130},
+      {key: 'pf', handle: 'F', generation: 1, x: -105, y: -148},
+      {key: 'pm', handle: 'M', generation: 1, x: 105, y: -148},
+      {key: 'pc0', handle: 'K1', generation: -1, x: -105, y: 148},
+      {key: 'pc1', handle: 'K2', generation: -1, x: 105, y: 148},
     ])
     expect(layout.vertical).toBe(true)
   })
@@ -200,8 +200,8 @@ describe('vertical layouts', () => {
     expect(layout.bounds).toEqual({
       xMin: -200,
       xMax: 200,
-      yMin: -195,
-      yMax: 195,
+      yMin: -222,
+      yMax: 222,
     })
   })
 
@@ -211,8 +211,8 @@ describe('vertical layouts', () => {
       depth: 2,
       vertical: true,
     })
-    expect(ancestors.nodes.slice(1).map(node => node.y)).toEqual([-130, -130])
-    expect(descendants.nodes.slice(1).map(node => node.y)).toEqual([130, 130])
+    expect(ancestors.nodes.slice(1).map(node => node.y)).toEqual([-148, -148])
+    expect(descendants.nodes.slice(1).map(node => node.y)).toEqual([148, 148])
   })
 })
 

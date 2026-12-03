@@ -112,6 +112,56 @@ describe('appendPersonCard', () => {
     ).toEqual(['Berg,', 'Anna', 'b. 1900', 'd. 1980'])
   })
 
+  it('shows birth location on its own line and ignores death location', () => {
+    const svg = create('svg')
+    const nodes = svg
+      .selectAll('g')
+      .data([
+        {
+          handle: 'h-both',
+          profile: {
+            gramps_id: 'I10',
+            name_given: 'Anna',
+            name_surname: 'Berg',
+            birth: {date: '1900', place_name: 'Paris'},
+            death: {date: '1980', place_name: 'Berlin'},
+          },
+        },
+        {
+          handle: 'h-place-only',
+          profile: {
+            gramps_id: 'I11',
+            name_given: 'Anna',
+            name_surname: 'Berg',
+            birth: {place_name: 'Paris'},
+            death: {date: '1980', place_name: 'Berlin'},
+          },
+        },
+        {
+          handle: 'h-long-place',
+          profile: {
+            gramps_id: 'I12',
+            name_given: 'Anna',
+            name_surname: 'Berg',
+            birth: {
+              date: '1900',
+              place_name: 'Saint-Remy-en-Bouzemont-Saint-Genest-et-Isson',
+            },
+          },
+        },
+      ])
+      .join('g')
+    appendPersonCard(nodes, {profile: d => d.profile})
+    const [both, placeOnly, longPlace] = nodes.nodes()
+    expect(texts(both)).toEqual(['Berg,', 'Anna', '* 1900', 'Paris', '† 1980'])
+    expect(texts(placeOnly)).toEqual(['Berg,', 'Anna', '* Paris', '† 1980'])
+    const longPlaceLine = texts(longPlace).at(-1)
+    expect(longPlaceLine.endsWith('…')).toBe(true)
+    expect(longPlaceLine.length).toBeLessThan(
+      'Saint-Remy-en-Bouzemont-Saint-Genest-et-Isson'.length
+    )
+  })
+
   it('redraws cards when symbols change', () => {
     const svg = create('svg')
     const nodes = svg

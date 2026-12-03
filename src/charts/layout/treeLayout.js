@@ -5,7 +5,7 @@ import {getDescendantTree, getTree} from '../util.js'
 // Dimensions for laying out tree charts, in SVG units
 export const treeLayoutDefaults = {
   boxWidth: 190,
-  boxHeight: 90,
+  boxHeight: 108,
   vertical: false, // generations in rows instead of columns
   gapX: 30, // gap between generations in columns
   gapY: 5, // gap between people in a column

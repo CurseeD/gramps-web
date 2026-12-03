@@ -321,7 +321,7 @@ describe('layoutRelationships', () => {
     const {left, right, top} = marker.bracket
     expect(marker.x + left).toBeCloseTo(0)
     expect(marker.x + right).toBeCloseTo(node('person:W').x - 190 / 4)
-    expect(marker.y + top).toBeCloseTo(45)
+    expect(marker.y + top).toBeCloseTo(54)
     expect(marker.y).toBeGreaterThan(0)
     expect(node('family:fRT').bracket).toBeUndefined()
     expect(node('person:N').y).toBeGreaterThan(marker.y)
@@ -365,7 +365,7 @@ describe('layoutRelationships', () => {
       'M'
     )
     const d = nodes.find(n => n.key === 'person:D')
-    expect(d.y - 45 - archHeight).toBeGreaterThanOrEqual(bounds.yMin)
+    expect(d.y - 54 - archHeight).toBeGreaterThanOrEqual(bounds.yMin)
   })
 
   it('draws parents above their children', async () => {
@@ -413,7 +413,7 @@ describe('layoutRelationships', () => {
       expect(Math.abs(link.points.at(-1)[0] - link.target.x)).toBeLessThan(
         190 / 4
       )
-      expect(link.points.at(-1)[1]).toBeCloseTo(link.target.y - 45)
+      expect(link.points.at(-1)[1]).toBeCloseTo(link.target.y - 54)
     }
   })
 
@@ -429,9 +429,9 @@ describe('layoutRelationships', () => {
 })
 
 // Returns the ways in which the routes of a layout break the rules of
-// right-angled links, as strings, for cards of 190 by 90 pixels
+// right-angled links, as strings, for cards of 190 by 108 pixels
 function routeProblems({nodes, links, bounds}) {
-  const [boxWidth, boxHeight, eps] = [190, 90, 0.01]
+  const [boxWidth, boxHeight, eps] = [190, 108, 0.01]
   const problems = []
   const marker = familyMarkerPosition
   const cards = nodes.filter(node => node.kind === 'person')

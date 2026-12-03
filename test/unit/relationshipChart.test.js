@@ -346,8 +346,8 @@ describe('RelationshipChart', () => {
     // Up from the marker, across above the cards and down into D's card
     const points = pathPoints(link.getAttribute('d'))
     expect(points[0][1]).toBeCloseTo(0)
-    expect(Math.min(...points.map(([, y]) => y))).toBeCloseTo(-65)
-    expectClose(points.at(-1), [d, -45])
+    expect(Math.min(...points.map(([, y]) => y))).toBeCloseTo(-74)
+    expectClose(points.at(-1), [d, -54])
   })
 
   it('keeps one link from a single parent of several families', async () => {

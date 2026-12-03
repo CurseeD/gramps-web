@@ -38,7 +38,7 @@ export function appendPersonCard(
     profile,
     imageUrl = () => '',
     boxWidth = 190,
-    boxHeight = 90,
+    boxHeight = 108,
     imgPadding = 10,
     nameDisplayFormat = chartNameDisplayFormat.surnameThenGiven,
     birthSymbol = SYMBOL_SETS[SYMBOL_SET_DEFAULT].birthSymbol,
@@ -48,7 +48,7 @@ export function appendPersonCard(
 ) {
   const left = -boxWidth / 2
   const top = -boxHeight / 2
-  const imgRadius = (boxHeight - imgPadding * 2) / 2
+  const imgRadius = Math.min(35, (boxHeight - imgPadding * 2) / 2)
   const textPadding = d =>
     imageUrl(d) ? 2 * imgRadius + 2 * imgPadding : 2 * imgPadding
 
@@ -75,41 +75,46 @@ export function appendPersonCard(
   const surnameFirst =
     nameDisplayFormat === chartNameDisplayFormat.surnameThenGiven
   const hasName = p => p?.name_given || p?.name_surname
-  const lines = [
-    {
-      show: hasName,
-      text: p =>
-        surnameFirst ? `${p.name_surname || '…'},` : p.name_given || '…',
-      weight: 500,
-    },
-    {
-      show: hasName,
-      text: p => (surnameFirst ? p.name_given || '…' : p.name_surname || '…'),
-      weight: 500,
-    },
-    {
-      show: p => p?.birth?.date,
-      text: p => `${birthSymbol} ${p.birth.date}`,
-      weight: 350,
-    },
-    {
-      show: p => p?.death?.date,
-      text: p => `${deathSymbol} ${p.death.date}`,
-      weight: 350,
-    },
-  ]
-  lines.forEach((line, i) => {
-    nodes
-      .filter(d => line.show(profile(d)))
-      .append('text')
-      .attr('x', d => left + textPadding(d))
-      .attr('y', top + 25 + 17 * i)
-      .attr('text-anchor', 'start')
-      .attr('font-weight', line.weight)
-      .attr('fill', palette.text)
-      .attr('paint-order', 'stroke')
-      .text(d => clipString(line.text(profile(d)), boxWidth - textPadding(d)))
-  })
+  const cardLines = p => {
+    const result = []
+    if (hasName(p)) {
+      result.push(
+        {
+          text: surnameFirst
+            ? `${p.name_surname || '…'},`
+            : p.name_given || '…',
+          weight: 500,
+        },
+        {
+          text: surnameFirst ? p.name_given || '…' : p.name_surname || '…',
+          weight: 500,
+        }
+      )
+    }
+    if (p?.birth?.date) {
+      result.push({text: `${birthSymbol} ${p.birth.date}`, weight: 350})
+      if (p.birth.place_name) {
+        result.push({text: p.birth.place_name, weight: 350})
+      }
+    } else if (p?.birth?.place_name) {
+      result.push({text: `${birthSymbol} ${p.birth.place_name}`, weight: 350})
+    }
+    if (p?.death?.date) {
+      result.push({text: `${deathSymbol} ${p.death.date}`, weight: 350})
+    }
+    return result
+  }
+  nodes
+    .selectAll('text')
+    .data(d => cardLines(profile(d)).map((line, i) => ({...line, i, d})))
+    .join('text')
+    .attr('x', ({d}) => left + textPadding(d))
+    .attr('y', ({i}) => top + 25 + 17 * i)
+    .attr('text-anchor', 'start')
+    .attr('font-weight', ({weight}) => weight)
+    .attr('fill', palette.text)
+    .attr('paint-order', 'stroke')
+    .text(({text, d}) => clipString(text, boxWidth - textPadding(d)))
 
   nodes
     .filter(d => imageUrl(d))
@@ -131,7 +136,7 @@ export function appendPersonCard(
         .append('circle')
         .attr('r', imgRadius)
         .attr('cx', left + imgPadding + imgRadius)
-        .attr('cy', top + imgPadding + imgRadius)
+        .attr('cy', top + boxHeight / 2)
         .attr('fill', `url(#${patternId})`)
     })
 }
@@ -144,7 +149,7 @@ export function setPersonCardInteraction(
     profile,
     handle,
     boxWidth = 190,
-    boxHeight = 90,
+    boxHeight = 108,
     canEdit = false,
     palette = chartPalette,
   }

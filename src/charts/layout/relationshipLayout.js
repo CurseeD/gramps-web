@@ -17,7 +17,7 @@ import {routeLinks} from './orthogonalRoutes.js'
 // Size of the person cards the layout makes room for, in pixels
 export const relationshipLayoutDefaults = {
   boxWidth: 190,
-  boxHeight: 90,
+  boxHeight: 108,
 }
 
 // Space left and right of each card, and between adjacent cards, in pixels
